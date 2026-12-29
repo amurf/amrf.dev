@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <style>
     :root {
-      --accent: #675796;
+      --ink: #09090b;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --accent: #B0B3D6;
+        --ink: #f4f4f6;
       }
     }
     .geom-char {
       fill: none;
-      stroke: var(--accent);
+      stroke: var(--ink);
       stroke-width: 2.5;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -20,7 +20,7 @@
   <!-- Letter 'a' -->
   <circle cx="9.5" cy="18" r="4.5" class="geom-char" />
   <line x1="14" y1="13.5" x2="14" y2="22.5" class="geom-char" />
-  
+
   <!-- Letter 'm' -->
   <path d="M18,22.5 V15.5 A2.5,2.5 0 0,1 23,15.5 V22.5 M23,15.5 A2.5,2.5 0 0,1 28,15.5 V22.5" class="geom-char" />
 </svg>
