@@ -28,7 +28,7 @@ const ICONS = {
 
 // --- Profile & Link Constants ---
 const toolsUrl = 'https://tools.amrf.dev'
-const toolsRepoUrl = 'https://github.com/amurf/privacy-apps'
+const toolsRepoUrl = 'https://github.com/amurf/tools'
 const kofiProfileUrl = 'https://ko-fi.com/amurf'
 const githubUrl = 'https://github.com/amurf'
 const linkedinUrl = 'https://www.linkedin.com/in/ashmurf/'
