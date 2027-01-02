@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import '../styles/privacy.css'
+import { SITE } from '../data/site'
+---
+
+<BaseLayout
+  title={`Page Not Found | ${SITE.name}`}
+  description={`The requested page on ${SITE.name}'s website could not be found.`}
+  noindex={true}
+>
+  <div class="container privacy-container">
+    <a href="/" class="back-link">
+      <svg
+        viewBox="0 0 16 16"
+        width="14"
+        height="14"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="13" y1="8" x2="3" y2="8" />
+        <polyline points="7,4 3,8 7,12" />
+      </svg>
+      Back to Home
+    </a>
+
+    <header class="page-header">
+      <div class="last-updated">404</div>
+      <h1>Page not found</h1>
+      <p class="tagline">The page you are looking for does not exist or has moved.</p>
+    </header>
+  </div>
+</BaseLayout>

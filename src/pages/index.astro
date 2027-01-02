@@ -1,0 +1,351 @@
+---
+import { Image } from 'astro:assets'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import StoreButton from '../components/StoreButton.astro'
+import '../styles/home.css'
+import { EXPERIENCE, ICONS, MOBILE_APPS, PREVIEW_TOOLS, SITE, TOOLS_PROJECT } from '../data/site'
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: `${SITE.url}/`,
+      name: SITE.name,
+      description: SITE.description,
+      publisher: { '@id': `${SITE.url}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE.url}/#webpage`,
+      url: `${SITE.url}/`,
+      name: SITE.title,
+      description: SITE.description,
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      mainEntity: { '@id': `${SITE.url}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#person`,
+      name: SITE.name,
+      jobTitle: SITE.role,
+      url: `${SITE.url}/`,
+      email: `mailto:${SITE.email}`,
+      sameAs: [SITE.links.github, SITE.links.linkedin],
+      worksFor: {
+        '@type': 'Organization',
+        name: EXPERIENCE[0].company,
+      },
+      knowsAbout: [
+        'TypeScript',
+        'Vue 3',
+        'React',
+        'AWS Serverless',
+        'Terraform',
+        'Web Performance',
+        'Local-First Software',
+        'Mobile App Development',
+      ],
+    },
+    {
+      '@type': ['WebApplication', 'SoftwareSourceCode'],
+      '@id': `${SITE.url}/#tools`,
+      name: TOOLS_PROJECT.title,
+      url: TOOLS_PROJECT.url,
+      description: TOOLS_PROJECT.description,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires a modern web browser',
+      author: { '@id': `${SITE.url}/#person` },
+      codeRepository: TOOLS_PROJECT.repoUrl,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+  ],
+}
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  canonicalPath="/"
+  structuredData={structuredData}
+>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="page-header">
+      <h1>{SITE.name}</h1>
+      <p class="tagline">{SITE.role}</p>
+
+      <div class="social-links">
+        <a
+          href={SITE.links.github}
+          target="_blank"
+          rel="noopener noreferrer me"
+          class="btn btn-outline"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d={ICONS.github} />
+          </svg>
+          GitHub
+        </a>
+        <a
+          href={SITE.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer me"
+          class="btn btn-outline"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d={ICONS.linkedin} />
+          </svg>
+          LinkedIn
+        </a>
+        <a href={`mailto:${SITE.email}`} class="btn btn-outline">
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Email
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Projects Showcase -->
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <h2 id="projects-heading">Projects</h2>
+        </div>
+
+        <div class="apps-grid">
+          <!-- Project 1: Tools -->
+          <article class="app-card">
+            <div class="panel-bar">
+              <span class="panel-bar-label">{TOOLS_PROJECT.category}</span>
+            </div>
+
+            <div class="app-card-body">
+              <h3 class="app-title">{TOOLS_PROJECT.title}</h3>
+
+              <div class="project-image-container tools-preview" aria-hidden="true">
+                <div class="tools-preview-search">
+                  <span class="tools-preview-search-left">
+                    <svg
+                      viewBox="0 0 16 16"
+                      width="11"
+                      height="11"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="7" cy="7" r="4.5" />
+                      <path d="M10.5 10.5L14 14" />
+                    </svg>
+                    <span>Search tools…</span>
+                  </span>
+                  <span class="tools-preview-kbd">/</span>
+                </div>
+
+                <div class="tools-preview-list">
+                  {
+                    PREVIEW_TOOLS.map((item, index) => (
+                      <div class:list={['tools-preview-row', { 'is-active': index === 0 }]}>
+                        <svg
+                          class="tools-preview-icon"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d={item.iconPath} />
+                        </svg>
+                        <span class="tools-preview-name">{item.name}</span>
+                        <span class="tools-preview-route">{item.route}</span>
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <p class="app-description">{TOOLS_PROJECT.description}</p>
+
+              <div class="project-links">
+                <a
+                  href={TOOLS_PROJECT.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-muted"
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    width="13"
+                    height="13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.5 3.5H3.5a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1v-3" />
+                    <path d="M9.5 2.5h4v4" />
+                    <path d="M7.5 8.5l6-6" />
+                  </svg>
+                  Open App
+                </a>
+                <a
+                  href={TOOLS_PROJECT.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-muted"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="13"
+                    height="13"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d={ICONS.github} />
+                  </svg>
+                  Source
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mobile Apps -->
+          {
+            MOBILE_APPS.map((app, index) => (
+              <article class="app-card">
+                <div class="panel-bar">
+                  <span class="panel-bar-label">iOS &amp; Android</span>
+                  <span class="panel-bar-meta">Upcoming</span>
+                </div>
+
+                <div class="app-card-body">
+                  <h3 class="app-title">{app.title}</h3>
+
+                  <div class="project-image-container">
+                    <Image
+                      src={app.image}
+                      alt={app.imageAlt}
+                      widths={[360, 720]}
+                      sizes="(min-width: 48rem) 340px, calc(100vw - 74px)"
+                      format="webp"
+                      quality={82}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={index === 0 ? 'high' : undefined}
+                      decoding="async"
+                      class="project-image"
+                    />
+                  </div>
+
+                  <p class="app-description">{app.description}</p>
+
+                  <div class="project-links">
+                    <StoreButton label="App Store" iconPath={ICONS.apple} href={app.appStoreUrl} />
+                    <StoreButton
+                      label="Google Play"
+                      iconPath={ICONS.play}
+                      href={app.googlePlayUrl}
+                    />
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Work Experience Timeline -->
+      <section id="experience" class="section" aria-labelledby="experience-heading">
+        <div class="section-header">
+          <h2 id="experience-heading">Experience</h2>
+        </div>
+
+        <ol class="exp-list">
+          {
+            EXPERIENCE.map((item) => (
+              <li class:list={['exp-item', { active: item.active }]}>
+                <div class="exp-header">
+                  <h3 class="exp-role">{item.role}</h3>
+                  <span class="exp-date">
+                    <time datetime={item.startDate}>{item.startLabel}</time> –{' '}
+                    {item.endDate ? (
+                      <time datetime={item.endDate}>{item.endLabel}</time>
+                    ) : (
+                      item.endLabel
+                    )}
+                  </span>
+                </div>
+                <div class="exp-company">{item.company}</div>
+                <ul class="exp-tech" aria-label={`Technologies used at ${item.company}`}>
+                  {item.tech.map((tag) => (
+                    <li class="tech-tag">{tag}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </main>
+
+    <!-- Floating Ko-Fi Support Button (?kofi=true) -->
+    <template id="kofi-template">
+      <div class="kofi-floating">
+        <a
+          href={SITE.links.kofi}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="kofi-btn"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+            <line x1="6" y1="1" x2="6" y2="4" />
+            <line x1="10" y1="1" x2="10" y2="4" />
+            <line x1="14" y1="1" x2="14" y2="4" />
+          </svg>
+          <span>Support me on Ko-fi</span>
+        </a>
+      </div>
+    </template>
+  </div>
+
+  <script is:inline>
+    if (new URLSearchParams(window.location.search).get('kofi') === 'true') {
+      const tpl = document.getElementById('kofi-template')
+      if (tpl instanceof HTMLTemplateElement) {
+        document.body.appendChild(tpl.content.cloneNode(true))
+      }
+    }
+  </script>
+</BaseLayout>

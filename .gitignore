@@ -7,9 +7,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Build & Astro generated files
 node_modules
 dist
-dist-ssr
+.astro
 *.local
 
 # Editor directories and files

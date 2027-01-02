@@ -1,5 +1,12 @@
-# Vue 3 + TypeScript + Vite
+# amrf.dev
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Personal portfolio site for Ashley Murphy, built with [Astro](https://astro.build) and deployed as static assets on Cloudflare.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Start local dev server |
+| `npm run check` | Run Astro & TypeScript diagnostics |
+| `npm run build` | Type-check and build static site into `dist/` |
+| `npm run preview` | Preview the production build locally |

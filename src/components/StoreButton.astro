@@ -1,0 +1,27 @@
+---
+interface Props {
+  label: string
+  iconPath: string
+  href?: string
+}
+
+const { label, iconPath, href } = Astro.props
+---
+
+{
+  href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" class="btn btn-muted">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+        <path d={iconPath} />
+      </svg>
+      {label}
+    </a>
+  ) : (
+    <span aria-disabled="true" class="btn btn-muted btn-disabled">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+        <path d={iconPath} />
+      </svg>
+      {label}
+    </span>
+  )
+}
