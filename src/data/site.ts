@@ -108,7 +108,7 @@ export const MOBILE_APPS: readonly MobileApp[] = [
 
 export const EXPERIENCE: readonly ExperienceItem[] = [
   {
-    role: 'Senior Software Engineer',
+    role: 'Senior Software Engineer II',
     company: 'Okendo',
     startDate: '2025-01',
     startLabel: 'Jan 2025',
